@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Canteen - JavaScript Lab</title>
+    <title>Campus Canteen</title>
     <style>
 
 /* ========== GLOBAL RESET ========== */
@@ -321,10 +321,6 @@ footer {
 
     <nav>
         <a href="#home">Home</a>
-        <a href="#variables">Variables</a>
-        <a href="#functions">Functions</a>
-        <a href="#events">Events</a>
-        <a href="#popups">Popups</a>
         <a href="#menu">Food Menu</a>
         <a href="#cart">🛒 Cart (<span id="cartCount">0</span>)</a>
     </nav>
@@ -350,47 +346,8 @@ footer {
     </div>
 </section>
 
-    <section id="variables">
-        <h2>1. JavaScript Variables and Scope</h2>
-        <p>Explore var, let, const and different types of scope.</p>
-        <button onclick="showVariables()">Show Variables</button>
-        <p id="variableOutput"></p>
-    </section>
-
-    <section id="functions">
-        <h2>2. JavaScript Functions</h2>
-        <button onclick="showFunctions()">Explore Functions</button>
-        <p id="functionOutput"></p>
-    </section>
-
-    <section id="events">
-        <h2>3. JavaScript Events</h2>
-
-        <button onclick="inlineEvent()">Inline Event</button>
-        <button id="propertyButton">DOM Event Property</button>
-        <button id="listenerButton">Add Event Listener</button>
-        <button id="removeButton">Remove Event Listener</button>
-        <button id="programButton">Programmatic Click</button>
-        <button id="customButton">Custom Event</button>
-
-        <p id="eventOutput">Event results appear here.</p>
-
-        <form id="demoForm">
-            <input type="text" id="studentName" placeholder="Enter your name">
-            <button type="submit">Submit Form</button>
-        </form>
-    </section>
-
-    <section id="popups">
-        <h2>4. JavaScript Popup Boxes</h2>
-
-        <button onclick="showAlert()">Alert</button>
-        <button onclick="showConfirm()">Confirm</button>
-        <button onclick="showPrompt()">Prompt</button>
-    </section>
-
     <section id="menu">
-    <h2>5. Our Food Menu</h2>
+    <h2>Our Food Menu</h2>
     <p>Choose your favourite food and add it to your cart.</p>
 
     <div class="food-container">
@@ -469,16 +426,10 @@ footer {
             <button class="clear-button" onclick="clearCart()">Clear Cart</button>
         </div>
     </section>
-
-    <section>
-        <h2>6. Developer Console</h2>
-        <p>Open Developer Tools using F12 and check the Console tab.</p>
-        <button onclick="consoleDemo()">Explore Console</button>
-    </section>
 </main>
 
 <footer>
-    <p>© 2026 Campus Canteen | Interactive JavaScript Lab</p>
+    <p>© 2026 Campus Canteen</p>
 </footer>
 
 <div id="toast" role="status"></div>
@@ -576,51 +527,6 @@ function clearCart() {
     get("orderMessage").hidden = true;
     renderCart();
 }
-
-// ---------- LAB DEMOS ----------
-function showVariables() {
-    var food = "Biryani";      // function scope
-    let quantity = 2;          // block scope
-    const price = 150;         // cannot be reassigned
-    get("variableOutput").textContent =
-        `var food = ${food}, let quantity = ${quantity}, const price = ₹${price}`;
-}
-
-function showFunctions() {
-    function declared() { return "Declaration"; }
-    const expression = function () { return "Expression"; };
-    const arrow = () => "Arrow";
-    get("functionOutput").textContent =
-        `${declared()}, ${expression()} and ${arrow()} functions ran.`;
-}
-
-const showEvent = (text) => { get("eventOutput").textContent = text; };
-function inlineEvent() { showEvent("Inline event ran."); }
-
-get("propertyButton").onclick = () => showEvent("DOM property event ran.");
-
-const listener = () => showEvent("Listener is active.");
-get("listenerButton").addEventListener("click", listener);
-get("removeButton").addEventListener("click", () => {
-    get("listenerButton").removeEventListener("click", listener);
-    showEvent("Listener removed.");
-});
-
-get("programButton").addEventListener("click", () => get("propertyButton").click());
-
-document.addEventListener("greet", (e) => showEvent(e.detail));
-get("customButton").addEventListener("click", () =>
-    document.dispatchEvent(new CustomEvent("greet", { detail: "Custom event received." })));
-
-get("demoForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    showEvent(`Welcome, ${get("studentName").value.trim() || "student"}!`);
-});
-
-function showAlert() { alert("Welcome to Campus Canteen!"); }
-function showConfirm() { confirm("Do you want to continue?"); }
-function showPrompt() { prompt("Enter your name:"); }
-function consoleDemo() { console.log("Cart:", cart); console.table(cart); }
 
 renderCart();
 </script>
