@@ -1,3 +1,4 @@
+
 /* ========== GLOBAL RESET ========== */
 
 * {
@@ -303,3 +304,9 @@ footer {
     background: #e3f4e8; color: #1f5c38; font-weight: bold;
     padding: 15px; border-radius: 8px; margin-top: 15px;
 }
+
+/* Particles.js */
+.hero { position: relative; }
+#particles { position: absolute; inset: 0; }
+.hero-content { position: relative; pointer-events: none; }
+.hero-content a { pointer-events: auto; }

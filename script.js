@@ -1,6 +1,7 @@
 "use strict";
 
 const get = (id) => document.getElementById(id);
+var canteenName = "RGUKT Canteen";
 const cart = [];
 let toastTimer;
 
@@ -31,6 +32,7 @@ function addToCart(name, price) {
     get("orderMessage").hidden = true;
     showToast(`${name} added to cart`);
     renderCart();
+    console.log("Added:", name, "Cart:", cart);
 }
 
 function changeQuantity(index, step) {
@@ -74,16 +76,30 @@ function renderCart() {
 
 function placeOrder() {
     if (cart.length === 0) {
-        showToast("Add an item before placing the order");
+        alert("Your cart is empty!");
         return;
     }
-    const total = get("total").textContent;
+    if (!confirm("Do you want to place this order?")) return;
+
+    const customer = prompt("Enter your name:");
+    if (!customer || !customer.trim()) {
+        alert("Order not placed. Name is required.");
+        return;
+    }
+
+    document.dispatchEvent(new CustomEvent("orderPlaced", {
+        detail: { customer: customer.trim(), total: get("total").textContent }
+    }));
+}
+
+document.addEventListener("orderPlaced", (event) => {
+    const { customer, total } = event.detail;
+    console.log(canteenName, "order:", customer, total);
     cart.length = 0;
     renderCart();
-    get("orderMessage").textContent = `✅ Order placed successfully! Total: ₹${total}`;
+    get("orderMessage").textContent = `Order placed successfully, ${customer}! Total: ₹${total}`;
     get("orderMessage").hidden = false;
-    showToast("Order placed successfully");
-}
+});
 
 function clearCart() {
     cart.length = 0;
@@ -91,49 +107,33 @@ function clearCart() {
     renderCart();
 }
 
-// ---------- LAB DEMOS ----------
-function showVariables() {
-    var food = "Biryani";      // function scope
-    let quantity = 2;          // block scope
-    const price = 150;         // cannot be reassigned
-    get("variableOutput").textContent =
-        `var food = ${food}, let quantity = ${quantity}, const price = ₹${price}`;
-}
-
-function showFunctions() {
-    function declared() { return "Declaration"; }
-    const expression = function () { return "Expression"; };
-    const arrow = () => "Arrow";
-    get("functionOutput").textContent =
-        `${declared()}, ${expression()} and ${arrow()} functions ran.`;
-}
-
-const showEvent = (text) => { get("eventOutput").textContent = text; };
-function inlineEvent() { showEvent("Inline event ran."); }
-
-get("propertyButton").onclick = () => showEvent("DOM property event ran.");
-
-const listener = () => showEvent("Listener is active.");
-get("listenerButton").addEventListener("click", listener);
-get("removeButton").addEventListener("click", () => {
-    get("listenerButton").removeEventListener("click", listener);
-    showEvent("Listener removed.");
-});
-
-get("programButton").addEventListener("click", () => get("propertyButton").click());
-
-document.addEventListener("greet", (e) => showEvent(e.detail));
-get("customButton").addEventListener("click", () =>
-    document.dispatchEvent(new CustomEvent("greet", { detail: "Custom event received." })));
-
-get("demoForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    showEvent(`Welcome, ${get("studentName").value.trim() || "student"}!`);
-});
-
-function showAlert() { alert("Welcome to Campus Canteen!"); }
-function showConfirm() { confirm("Do you want to continue?"); }
-function showPrompt() { prompt("Enter your name:"); }
-function consoleDemo() { console.log("Cart:", cart); console.table(cart); }
-
 renderCart();
+
+// Library 1: Typewriter.js
+new Typewriter("#typeText", { loop: true, delay: 60, deleteSpeed: 30 })
+    .typeString("Welcome to RGUKT Canteen!").pauseFor(1200).deleteAll()
+    .typeString("Order Your Favourite Food!").pauseFor(1200).deleteAll()
+    .typeString("Fresh Food, Happy Campus!").pauseFor(1200).deleteAll()
+    .start();
+
+// Library 2: Particles.js
+particlesJS("particles", {
+    particles: {
+        number: { value: 60 },
+        color: { value: "#8d3030" },
+        line_linked: { color: "#8d3030" },
+        size: { value: 3 },
+        move: { speed: 2 }
+    },
+    interactivity: {
+        events: {
+            onhover: { enable: true, mode: "repulse" },
+            onclick: { enable: true, mode: "push" }
+        }
+    }
+});
+
+// Library 3: Vanilla Tilt.js
+VanillaTilt.init(document.querySelectorAll(".food-card"), {
+    max: 15, speed: 400, glare: true, "max-glare": 0.3
+});
